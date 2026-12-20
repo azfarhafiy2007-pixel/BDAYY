@@ -18,8 +18,10 @@
       --ink: #2B2321;
       --ink-soft: #5C4E4A;
       --border: #E6DDD3;
+      --cork: #D6B99B;
+      --cork-dark: #C3A17E;
       --shadow: 0 14px 36px rgba(43, 35, 33, 0.09);
-      --shadow-polaroid: 0 10px 26px rgba(43, 35, 33, 0.14);
+      --shadow-polaroid: 0 10px 24px rgba(43, 35, 33, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,14 +31,14 @@
       background-color: var(--bg-ivory);
       color: var(--ink);
       font-family: 'Lora', Georgia, serif;
-      line-height: 1.7;
+      line-height: 1.75;
       overflow-x: hidden;
       background-image: radial-gradient(rgba(109, 41, 50, 0.03) 1px, transparent 0);
       background-size: 24px 24px;
       min-height: 100vh;
     }
 
-    /* ================= VIEWS / STAGES ================= */
+    /* ================= VIEWS ================= */
     .stage {
       display: none;
       opacity: 0;
@@ -46,29 +48,28 @@
     }
 
     .stage.active {
+      display: block;
+    }
+
+    .stage.centered.active {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
-    .stage.active.scroll-stage {
-      display: block;
-      padding-top: 64px;
-    }
-
     @keyframes stageFade {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .container {
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
       width: 100%;
     }
 
-    /* ================= FLOATING MUSIC CONTROL ================= */
+    /* ================= FLOATING MUSIC BUTTON ================= */
     #music-toggle {
       position: fixed;
       bottom: 20px;
@@ -103,7 +104,7 @@
 
     .env-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.1rem, 6vw, 3.1rem);
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
       font-weight: 600;
       color: var(--burgundy);
       margin-bottom: 34px;
@@ -194,15 +195,15 @@
       text-align: center;
     }
 
-    /* ================= STAGE 2: LETTER ================= */
+    /* ================= STAGE 2: SCROLLABLE LETTER ================= */
     .letter-card {
       background: var(--paper);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: clamp(26px, 5vw, 48px);
+      padding: clamp(30px, 6vw, 56px);
       box-shadow: var(--shadow);
-      max-width: 720px;
-      width: 100%;
+      max-width: 680px;
+      margin: 24px auto 0;
       position: relative;
     }
 
@@ -215,304 +216,186 @@
       border-radius: 6px;
     }
 
-    .letter-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .letter-photo-frame {
-      background: #FFFDFB;
-      padding: 10px 10px 18px;
-      box-shadow: var(--shadow-polaroid);
-      border: 1px solid rgba(230, 221, 211, 0.8);
-      transform: rotate(-1.5deg);
-    }
-
-    .letter-photo-frame img {
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      display: block;
-      background: #EAE2D9;
-    }
-
-    .letter-photo-cap {
+    .letter-kicker {
       font-family: 'Caveat', cursive;
-      font-size: 1.25rem;
+      font-size: 1.5rem;
+      color: var(--taupe);
       text-align: center;
-      color: var(--ink-soft);
-      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    .letter-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 2.8rem);
+      font-weight: 600;
+      color: var(--burgundy);
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.15;
     }
 
     .letter-salutation {
       font-family: 'Caveat', cursive;
-      font-size: 1.9rem;
+      font-size: 1.95rem;
       color: var(--burgundy);
-      margin-bottom: 12px;
+      margin-bottom: 18px;
     }
 
-    .letter-body p {
-      font-size: 0.98rem;
-      margin-bottom: 14px;
+    .letter-card p.body-text {
+      font-size: 1.02rem;
+      margin-bottom: 20px;
       color: var(--ink);
     }
 
     .letter-signoff {
-      margin-top: 18px;
+      margin-top: 28px;
       font-family: 'Caveat', cursive;
-      font-size: 1.7rem;
+      font-size: 1.85rem;
       color: var(--burgundy);
-      line-height: 1.25;
+      line-height: 1.3;
     }
 
-    .not-over-bar {
-      margin-top: 34px;
-      padding-top: 22px;
-      border-top: 1px dashed var(--border);
+    .continue-wrap {
       text-align: center;
+      margin-top: 40px;
+      padding-top: 26px;
+      border-top: 1px dashed var(--border);
     }
 
-    .not-over-text {
-      font-family: 'Caveat', cursive;
-      font-size: 1.75rem;
-      color: var(--ink-soft);
-      margin-bottom: 12px;
-    }
-
-    .love-next-btn {
+    .primary-btn {
       background: var(--burgundy);
       color: var(--bg-ivory);
       border: none;
-      padding: 12px 28px;
+      padding: 14px 34px;
       border-radius: 999px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
-      letter-spacing: 0.03em;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.28rem;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
       box-shadow: 0 10px 24px rgba(109, 41, 50, 0.25);
       transition: transform 0.25s ease, background 0.25s ease;
     }
 
-    .love-next-btn:hover {
+    .primary-btn:hover {
       background: var(--burgundy-dark);
-      transform: translateY(-2px) scale(1.02);
+      transform: translateY(-2px);
     }
 
-    /* ================= STAGE 3: GROWING UP FLOWCHART ================= */
-    .flow-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .flow-kicker {
-      font-family: 'Caveat', cursive;
-      font-size: 1.5rem;
-      color: var(--taupe);
-    }
-
-    .flow-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      font-weight: 600;
-      color: var(--burgundy);
-    }
-
-    .flow-step {
-      display: none;
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: clamp(22px, 4vw, 38px);
-      box-shadow: var(--shadow);
-      max-width: 720px;
-      width: 100%;
-      animation: stageFade 0.6s ease forwards;
-    }
-
-    .flow-step.active-step {
-      display: block;
-    }
-
-    .flow-step-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .flow-photo-wrap {
-      background: #FFFDFB;
-      padding: 10px 10px 18px;
-      box-shadow: var(--shadow-polaroid);
-      border: 1px solid rgba(230, 221, 211, 0.85);
-      transform: rotate(-1.4deg);
-    }
-
-    .flow-photo-wrap.clickable-collage {
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      position: relative;
-    }
-
-    .flow-photo-wrap.clickable-collage:hover {
-      transform: rotate(0deg) scale(1.03);
-      box-shadow: 0 18px 34px rgba(109, 41, 50, 0.22);
-    }
-
-    .flow-photo-wrap img {
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      display: block;
-      background: #EAE2D9;
-    }
-
-    .flow-photo-wrap.circle-photo img {
-      border-radius: 50%;
-      aspect-ratio: 1/1;
-    }
-
-    .flow-stage-label {
-      font-family: 'Caveat', cursive;
-      font-size: 1.55rem;
-      color: var(--taupe);
-      margin-bottom: 2px;
-    }
-
-    .flow-stage-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      font-weight: 600;
-      color: var(--burgundy);
-      margin-bottom: 12px;
-      line-height: 1.15;
-    }
-
-    .flow-stage-text {
-      font-size: 0.98rem;
-      color: var(--ink-soft);
-      margin-bottom: 24px;
-    }
-
-    .flow-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .flow-btn {
-      background: var(--burgundy);
-      color: var(--bg-ivory);
-      border: none;
-      padding: 11px 24px;
-      border-radius: 999px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .flow-btn:hover { background: var(--burgundy-dark); transform: translateY(-2px); }
-
-    .flow-btn.secondary {
-      background: transparent;
-      color: var(--burgundy);
-      border: 1.5px solid var(--border);
-    }
-
-    .flow-btn.secondary:hover { background: var(--burgundy-soft); }
-
-    .tap-photo-hint {
-      display: block;
-      text-align: center;
-      font-family: 'Caveat', cursive;
-      font-size: 1.25rem;
-      color: var(--burgundy);
-      margin-top: 8px;
-    }
-
-    /* ================= STAGE 4: NOTES -> COUNTDOWN -> HAPPY BDAY ================= */
-    .section-block {
-      padding: 46px 0 68px;
-    }
-
+    /* ================= STAGE 3: PINBOARD (6 PICS) + COUNTDOWN ================= */
     .section-header {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .section-kicker {
       font-family: 'Caveat', cursive;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       color: var(--taupe);
       display: block;
     }
 
     .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 2.9rem);
       font-weight: 600;
       color: var(--burgundy);
+      line-height: 1.15;
     }
 
     .divider {
-      width: 54px;
+      width: 56px;
       height: 1.5px;
       background: var(--burgundy);
       opacity: 0.45;
       margin: 14px auto 0;
     }
 
-    .notes-grid {
+    /* Corkboard / Pinboard */
+    .pinboard {
+      background: var(--cork);
+      background-image:
+        radial-gradient(rgba(78, 28, 35, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 253, 249, 0.14) 1px, transparent 0);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      border: 12px solid #6D4C41;
+      border-radius: 10px;
+      padding: 40px 26px;
+      box-shadow:
+        0 18px 42px rgba(43, 35, 33, 0.2),
+        inset 0 0 28px rgba(43, 35, 33, 0.18);
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      max-width: 680px;
-      margin: 0 auto;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px 26px;
+      margin-bottom: 64px;
     }
 
-    .note-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 20px;
-      text-align: center;
+    .pinned-photo {
+      background: #FFFDFB;
+      padding: 10px 10px 18px;
+      box-shadow: var(--shadow-polaroid);
+      border: 1px solid rgba(230, 221, 211, 0.9);
+      position: relative;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(43, 35, 33, 0.05);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      min-height: 150px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Pushpin */
+    .pinned-photo::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #A94450, var(--burgundy) 65%, var(--burgundy-dark));
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.32);
+      z-index: 3;
+    }
+
+    .pinned-photo:nth-child(1) { transform: rotate(-2.2deg); }
+    .pinned-photo:nth-child(2) { transform: rotate(1.6deg); }
+    .pinned-photo:nth-child(3) { transform: rotate(-1.4deg); }
+    .pinned-photo:nth-child(4) { transform: rotate(2.1deg); }
+    .pinned-photo:nth-child(5) { transform: rotate(-1.9deg); }
+    .pinned-photo:nth-child(6) { transform: rotate(1.5deg); }
+
+    .pinned-photo:hover {
+      transform: rotate(0deg) scale(1.05);
+      box-shadow: 0 18px 34px rgba(43, 35, 33, 0.3);
+      z-index: 5;
+    }
+
+    .pinned-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #EAE2D9;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-    }
-
-    .note-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--burgundy);
-      box-shadow: 0 14px 28px rgba(109, 41, 50, 0.12);
-    }
-
-    .note-tag {
-      font-size: 0.72rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
       color: var(--taupe);
-      margin-bottom: 6px;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 8px;
     }
 
-    .note-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      color: var(--burgundy);
-      line-height: 1.25;
+    .pinned-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pinned-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.32rem;
+      color: var(--ink);
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.15;
     }
 
     /* Countdown */
@@ -520,9 +403,9 @@
       background: var(--paper);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 36px 24px;
+      padding: 38px 24px;
       max-width: 580px;
-      margin: 0 auto;
+      margin: 0 auto 48px;
       text-align: center;
       box-shadow: var(--shadow);
     }
@@ -531,7 +414,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 20px;
     }
 
     .time-box {
@@ -541,7 +424,7 @@
     }
 
     .time-value {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(1.8rem, 5vw, 2.5rem);
       font-weight: 600;
       color: var(--burgundy);
@@ -559,57 +442,23 @@
     .countdown-date {
       margin-top: 18px;
       font-family: 'Caveat', cursive;
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       color: var(--burgundy);
     }
 
-    /* Ending screen */
-    .ending-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 52px 28px;
-      max-width: 600px;
-      margin: 0 auto;
+    footer {
       text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .ending-heart {
-      font-size: 2.2rem;
-      color: var(--burgundy);
-      margin-bottom: 10px;
-    }
-
-    .ending-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.3rem, 7vw, 3.6rem);
-      font-weight: 600;
-      color: var(--burgundy);
-      margin-bottom: 14px;
-      line-height: 1.1;
-    }
-
-    .ending-text {
-      font-size: 1.02rem;
-      color: var(--ink-soft);
-      max-width: 440px;
-      margin: 0 auto 24px;
-    }
-
-    .scroll-hint {
-      text-align: center;
-      font-family: 'Caveat', cursive;
-      font-size: 1.35rem;
+      padding: 16px 0 32px;
+      font-size: 0.85rem;
       color: var(--taupe);
-      margin-top: 32px;
+      letter-spacing: 0.05em;
     }
 
-    /* ================= MODAL ================= */
+    /* ================= PHOTO LIGHTBOX MODAL ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(43, 35, 33, 0.72);
+      background: rgba(43, 35, 33, 0.78);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
@@ -626,37 +475,50 @@
     .modal-box {
       background: var(--paper);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      max-width: 460px;
+      border-radius: 10px;
+      max-width: 480px;
       width: 100%;
-      padding: 32px 26px;
+      padding: 22px 22px 28px;
       position: relative;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .modal-close {
       position: absolute;
-      top: 12px;
-      right: 16px;
+      top: 10px;
+      right: 14px;
       background: none;
       border: none;
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       color: var(--taupe);
       cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-photo {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      background: #EAE2D9;
+      display: block;
     }
 
     .modal-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.7rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
       color: var(--burgundy);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .modal-text {
       font-size: 0.98rem;
       color: var(--ink-soft);
-      line-height: 1.75;
+      line-height: 1.7;
     }
 
     #confetti-canvas {
@@ -666,13 +528,20 @@
       z-index: 2000;
     }
 
-    @media (max-width: 660px) {
-      .letter-grid,
-      .flow-step-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 720px) {
+      .pinboard {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 18px;
+        padding: 30px 18px;
       }
-      .notes-grid {
+    }
+
+    @media (max-width: 460px) {
+      .pinboard {
         grid-template-columns: 1fr;
+        max-width: 310px;
+        margin-left: auto;
+        margin-right: auto;
       }
       .envelope-btn {
         width: 250px;
@@ -690,9 +559,8 @@
 
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- TWO SONGS (Upload song1.mp3 and song2.mp3 next to index.html) -->
-  <audio id="song1" src="song1.mp3" loop preload="auto"></audio>
-  <audio id="song2" src="song2.mp3" loop preload="auto"></audio>
+  <!-- SONG (Upload song.mp3 right next to index.html) -->
+  <audio id="bg-song" src="song.mp3" loop preload="auto"></audio>
 
   <button id="music-toggle" aria-label="Toggle music">
     <span id="music-icon">❚❚</span>
@@ -700,251 +568,165 @@
   </button>
 
   <!-- ================= STAGE 1: ENVELOPE ================= -->
-  <section id="stage-envelope" class="stage active">
-    <p class="env-kicker">open for</p>
-    <h1 class="env-title">surprise :)</h1>
+  <section id="stage-envelope" class="stage centered active">
+    <p class="env-kicker">for Syasya, my sweetheart</p>
+    <h1 class="env-title">Open your letter</h1>
 
-    <button class="envelope-btn" id="open-envelope" aria-label="Click on the heart to open">
+    <button class="envelope-btn" id="open-envelope" aria-label="Open the letter">
       <div class="envelope-body">
         <div class="envelope-flap"></div>
       </div>
       <div class="heart-seal">&#10084;</div>
     </button>
 
-    <p class="env-hint">Click on the heart</p>
+    <p class="env-hint">Tap the heart to open</p>
   </section>
 
-  <!-- ================= STAGE 2: LETTER (SONG 1 PLAYS) ================= -->
+  <!-- ================= STAGE 2: SCROLLABLE LETTER ================= -->
   <section id="stage-letter" class="stage">
-    <div class="letter-card">
-      <div class="letter-grid">
-        <div class="letter-photo-frame">
-          <img src="photo1.jpg" alt="Syasya" onerror="this.style.minHeight='220px';" />
-          <p class="letter-photo-cap">Syasya, my sweetheart</p>
-        </div>
+    <div class="container">
+      <article class="letter-card">
+        <p class="letter-kicker">a letter for your birthday</p>
+        <h2 class="letter-heading">Happy Birthday, Syasya</h2>
 
-        <div class="letter-body">
-          <p class="letter-salutation">My dearest Syasya,</p>
-          <p>
-            Happy birthday, sweetheart. I wish I could hand you this letter in person today, sit beside you, and watch you smile as you read it.
-          </p>
-          <p>
-            Even with the distance between us, loving you is the easiest and best thing in my life. Thank you for every call, every laugh, and for being patient with the miles while we wait for our next hello.
-          </p>
-          <p>
-            I hope this new year of your life brings you soft mornings, loud laughter, and everything your heart has been quietly hoping for.
-          </p>
-          <p class="letter-signoff">
-            Always yours,<br>
-            Azfar
-          </p>
-        </div>
-      </div>
+        <p class="letter-salutation">My dearest Syasya,</p>
 
-      <div class="not-over-bar">
-        <p class="not-over-text">It’s not over yet!</p>
-        <button class="love-next-btn" id="start-flowchart-btn">
-          <span>Click here</span> <span>&#10084;</span>
-        </button>
-      </div>
+        <p class="body-text">
+          Happy birthday, my sweetheart. I wish more than anything that I could be right there next to you today instead of counting down the days through a screen.
+        </p>
+
+        <p class="body-text">
+          Long distance isn’t always easy, but loving you is the easiest thing I’ve ever done. Thank you for being patient with the miles, for sharing the quiet and silly parts of your day with me, and for making every call feel like coming home.
+        </p>
+
+        <p class="body-text">
+          I hope this new year of your life brings you soft mornings, loud laughter, good health, and everything your heart has been quietly hoping for. Keep scrolling down whenever you miss me—I put a few of my favourite memories right on the next page.
+        </p>
+
+        <p class="body-text">
+          I love you more than I know how to put into words.
+        </p>
+
+        <p class="letter-signoff">
+          Always yours,<br>
+          Azfar
+        </p>
+
+        <div class="continue-wrap">
+          <button class="primary-btn" id="go-to-board">See our board &rarr;</button>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ================= STAGE 3: GROWING UP FLOWCHART (SONG 2 PLAYS) ================= -->
-  <section id="stage-flowchart" class="stage">
-    <div class="flow-header">
-      <span class="flow-kicker">watching you grow</span>
-      <h2 class="flow-title">From Then To Now</h2>
-    </div>
-
-    <!-- Step 1: Baby Syasya -->
-    <div class="flow-step active-step" data-step="0">
-      <div class="flow-step-grid">
-        <div class="flow-photo-wrap circle-photo">
-          <img src="photo1.jpg" alt="Baby Syasya" />
-        </div>
-        <div>
-          <p class="flow-stage-label">chapter one</p>
-          <h3 class="flow-stage-title">Baby Syasya</h3>
-          <p class="flow-stage-text">
-            Write a sweet note about baby Syasya here—how cute she was and how the world got a little brighter the day she arrived.
-          </p>
-          <div class="flow-nav">
-            <span></span>
-            <button class="flow-btn" onclick="goFlowStep(1)">Next &rarr;</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Step 2: Kid Syasya -->
-    <div class="flow-step" data-step="1">
-      <div class="flow-step-grid">
-        <div class="flow-photo-wrap circle-photo">
-          <img src="photo2.jpg" alt="Kid Syasya" />
-        </div>
-        <div>
-          <p class="flow-stage-label">chapter two</p>
-          <h3 class="flow-stage-title">Kid Syasya</h3>
-          <p class="flow-stage-text">
-            Write a sweet note about kid Syasya here—her smile, her personality, or something funny she told you about growing up.
-          </p>
-          <div class="flow-nav">
-            <button class="flow-btn secondary" onclick="goFlowStep(0)">&larr; Back</button>
-            <button class="flow-btn" onclick="goFlowStep(2)">Next &rarr;</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Step 3: SPM Syasya -->
-    <div class="flow-step" data-step="2">
-      <div class="flow-step-grid">
-        <div class="flow-photo-wrap circle-photo">
-          <img src="photo3.jpg" alt="SPM Syasya" />
-        </div>
-        <div>
-          <p class="flow-stage-label">chapter three</p>
-          <h3 class="flow-stage-title">SPM Syasya</h3>
-          <p class="flow-stage-text">
-            Write a sweet note about SPM Syasya here—how hard she worked and how proud you are of the person she became.
-          </p>
-          <div class="flow-nav">
-            <button class="flow-btn secondary" onclick="goFlowStep(1)">&larr; Back</button>
-            <button class="flow-btn" onclick="goFlowStep(3)">Next &rarr;</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Step 4: Syasya Now (Clicking the collage opens Notes) -->
-    <div class="flow-step" data-step="3">
-      <div class="flow-step-grid">
-        <div class="flow-photo-wrap clickable-collage" id="collage-trigger" title="Click our photo">
-          <img src="photo4.jpg" alt="Syasya Now collage" />
-          <span class="tap-photo-hint">Click our photo &#10084;</span>
-        </div>
-        <div>
-          <p class="flow-stage-label">chapter four</p>
-          <h3 class="flow-stage-title">Syasya Now</h3>
-          <p class="flow-stage-text">
-            And now you’re here—the woman I love with my whole heart. Click our photo on the left whenever you’re ready for the little notes I left for you.
-          </p>
-          <div class="flow-nav">
-            <button class="flow-btn secondary" onclick="goFlowStep(2)">&larr; Back</button>
-            <button class="flow-btn" onclick="openNotesStage()">Open Notes &rarr;</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= STAGE 4: NOTES -> SCROLL -> COUNTDOWN -> END ================= -->
-  <section id="stage-finale" class="stage scroll-stage">
+  <!-- ================= STAGE 3: PINBOARD (6 PICS) + COUNTDOWN ================= -->
+  <section id="stage-board" class="stage">
     <div class="container">
 
-      <!-- Notes Grid (Click to expand) -->
-      <div class="section-block">
-        <div class="section-header">
-          <span class="section-kicker">click to expand</span>
-          <h2 class="section-title">Notes To Read Whenever</h2>
-          <div class="divider"></div>
-        </div>
-
-        <div class="notes-grid">
-          <div class="note-card" data-title="Read when you’re sad" data-body="Take a slow breath, sweetheart. Whatever is heavy today won’t stay heavy forever. You don’t have to pretend to be okay—text me or call me, I’m always in your corner.">
-            <span class="note-tag">Note 01</span>
-            <h3 class="note-title">Read when you’re sad</h3>
-          </div>
-
-          <div class="note-card" data-title="Read when you miss me" data-body="Scroll down a little and look at our countdown. Every second that ticks away brings us closer to being in the same room again. I miss you just as much.">
-            <span class="note-tag">Note 02</span>
-            <h3 class="note-title">Read when you miss me</h3>
-          </div>
-
-          <div class="note-card" data-title="Read when you feel stressed" data-body="Drop your shoulders and unclench your jaw. You’ve made it through every tough day so far, and I am so proud of how hard you try.">
-            <span class="note-tag">Note 03</span>
-            <h3 class="note-title">Read when you feel stressed</h3>
-          </div>
-
-          <div class="note-card" data-title="Read when you can’t sleep" data-body="Close your eyes and picture our next morning together—no rushing, no distance, just being side by side. Goodnight, my love.">
-            <span class="note-tag">Note 04</span>
-            <h3 class="note-title">Read when you can’t sleep</h3>
-          </div>
-        </div>
-
-        <p class="scroll-hint">&darr; scroll down &darr;</p>
+      <div class="section-header">
+        <span class="section-kicker">tap any photo to expand</span>
+        <h2 class="section-title">Our Memory Board</h2>
+        <div class="divider"></div>
       </div>
 
-      <!-- Countdown Section -->
-      <div class="section-block">
-        <div class="countdown-card">
-          <span class="section-kicker">counting every second</span>
-          <h2 class="section-title" style="margin-bottom: 6px;">Until The Time We Meet</h2>
-          <div class="countdown-grid" id="countdown-display">
-            <div class="time-box">
-              <div class="time-value" id="cd-days">--</div>
-              <div class="time-unit">Days</div>
-            </div>
-            <div class="time-box">
-              <div class="time-value" id="cd-hours">--</div>
-              <div class="time-unit">Hours</div>
-            </div>
-            <div class="time-box">
-              <div class="time-value" id="cd-mins">--</div>
-              <div class="time-unit">Minutes</div>
-            </div>
-            <div class="time-box">
-              <div class="time-value" id="cd-secs">--</div>
-              <div class="time-unit">Seconds</div>
-            </div>
+      <div class="pinboard">
+        <!-- Photo 1 -->
+        <div class="pinned-photo" data-title="Memory 1 Title" data-desc="Write your description for photo 1 here." data-src="photo1.jpg">
+          <div class="pinned-img-wrap">
+            <img src="photo1.jpg" alt="Memory 1" onerror="this.style.display='none'; this.parentElement.textContent='Add photo1.jpg';" />
           </div>
-          <p class="countdown-date" id="countdown-caption">8 January 2027</p>
+          <p class="pinned-caption">Caption 1</p>
         </div>
 
-        <p class="scroll-hint">&darr; one last scroll &darr;</p>
-      </div>
+        <!-- Photo 2 -->
+        <div class="pinned-photo" data-title="Memory 2 Title" data-desc="Write your description for photo 2 here." data-src="photo2.jpg">
+          <div class="pinned-img-wrap">
+            <img src="photo2.jpg" alt="Memory 2" onerror="this.style.display='none'; this.parentElement.textContent='Add photo2.jpg';" />
+          </div>
+          <p class="pinned-caption">Caption 2</p>
+        </div>
 
-      <!-- Final Happy Birthday Card -->
-      <div class="section-block" style="padding-bottom: 90px;">
-        <div class="ending-card">
-          <div class="ending-heart">&#10084;</div>
-          <h2 class="ending-title">Happy Birthday, Syasya</h2>
-          <p class="ending-text">
-            Thank you for walking through all those chapters to get here with me. I love you more than words can fit on a screen. See you soon, sweetheart.
-          </p>
-          <button class="flow-btn" onclick="launchConfetti()">Celebrate Again &#10084;</button>
+        <!-- Photo 3 -->
+        <div class="pinned-photo" data-title="Memory 3 Title" data-desc="Write your description for photo 3 here." data-src="photo3.jpg">
+          <div class="pinned-img-wrap">
+            <img src="photo3.jpg" alt="Memory 3" onerror="this.style.display='none'; this.parentElement.textContent='Add photo3.jpg';" />
+          </div>
+          <p class="pinned-caption">Caption 3</p>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="pinned-photo" data-title="Memory 4 Title" data-desc="Write your description for photo 4 here." data-src="photo4.jpg">
+          <div class="pinned-img-wrap">
+            <img src="photo4.jpg" alt="Memory 4" onerror="this.style.display='none'; this.parentElement.textContent='Add photo4.jpg';" />
+          </div>
+          <p class="pinned-caption">Caption 4</p>
+        </div>
+
+        <!-- Photo 5 -->
+        <div class="pinned-photo" data-title="Memory 5 Title" data-desc="Write your description for photo 5 here." data-src="photo5.jpg">
+          <div class="pinned-img-wrap">
+            <img src="photo5.jpg" alt="Memory 5" onerror="this.style.display='none'; this.parentElement.textContent='Add photo5.jpg';" />
+          </div>
+          <p class="pinned-caption">Caption 5</p>
+        </div>
+
+        <!-- Photo 6 -->
+        <div class="pinned-photo" data-title="Memory 6 Title" data-desc="Write your description for photo 6 here." data-src="photo6.jpg">
+          <div class="pinned-img-wrap">
+            <img src="photo6.jpg" alt="Memory 6" onerror="this.style.display='none'; this.parentElement.textContent='Add photo6.jpg';" />
+          </div>
+          <p class="pinned-caption">Caption 6</p>
         </div>
       </div>
 
+      <!-- Countdown -->
+      <div class="countdown-card">
+        <span class="section-kicker">counting every second</span>
+        <h2 class="section-title" style="margin-bottom: 6px;">Until I See You Again</h2>
+        <div class="countdown-grid" id="countdown-display">
+          <div class="time-box">
+            <div class="time-value" id="cd-days">--</div>
+            <div class="time-unit">Days</div>
+          </div>
+          <div class="time-box">
+            <div class="time-value" id="cd-hours">--</div>
+            <div class="time-unit">Hours</div>
+          </div>
+          <div class="time-box">
+            <div class="time-value" id="cd-mins">--</div>
+            <div class="time-unit">Minutes</div>
+          </div>
+          <div class="time-box">
+            <div class="time-value" id="cd-secs">--</div>
+            <div class="time-unit">Seconds</div>
+          </div>
+        </div>
+        <p class="countdown-date">8 January 2027 — see you soon, sweetheart</p>
+      </div>
+
+      <footer>Made with love for Syasya</footer>
     </div>
   </section>
 
-  <!-- MODAL FOR EXPANDABLE NOTES -->
-  <div class="modal-backdrop" id="note-modal">
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="photo-modal">
     <div class="modal-box">
       <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <img src="" alt="Expanded memory" class="modal-photo" id="modal-photo" />
       <h3 class="modal-title" id="modal-title"></h3>
       <p class="modal-text" id="modal-text"></p>
     </div>
   </div>
 
   <script>
-    const song1 = document.getElementById('song1');
-    const song2 = document.getElementById('song2');
+    const bgSong = document.getElementById('bg-song');
     const musicToggle = document.getElementById('music-toggle');
     const musicIcon = document.getElementById('music-icon');
     const musicLabel = document.getElementById('music-label');
-    let currentSong = null;
 
-    function playTrack(track) {
-      if (currentSong && currentSong !== track) {
-        currentSong.pause();
-        currentSong.currentTime = 0;
-      }
-      currentSong = track;
+    function startMusic() {
       musicToggle.classList.add('visible');
-      track.play().then(() => {
+      bgSong.play().then(() => {
         musicIcon.textContent = '❚❚';
         musicLabel.textContent = 'Pause song';
       }).catch(() => {
@@ -954,64 +736,50 @@
     }
 
     musicToggle.addEventListener('click', () => {
-      if (!currentSong) return;
-      if (currentSong.paused) {
-        currentSong.play();
+      if (bgSong.paused) {
+        bgSong.play();
         musicIcon.textContent = '❚❚';
         musicLabel.textContent = 'Pause song';
       } else {
-        currentSong.pause();
+        bgSong.pause();
         musicIcon.textContent = '▶';
         musicLabel.textContent = 'Play song';
       }
     });
 
-    function showStage(stageId) {
+    function showStage(id) {
       document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById(stageId);
-      target.classList.add('active');
+      document.getElementById(id).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* Stage 1 -> Stage 2 (starts Song 1) */
+    /* Stage 1 -> Stage 2 + Play Song */
     const openEnvBtn = document.getElementById('open-envelope');
     openEnvBtn.addEventListener('click', () => {
       openEnvBtn.classList.add('opening');
-      playTrack(song1);
+      startMusic();
       setTimeout(() => {
         showStage('stage-letter');
-      }, 550);
+      }, 500);
     });
 
-    /* Stage 2 -> Stage 3 Flowchart (starts Song 2) */
-    document.getElementById('start-flowchart-btn').addEventListener('click', () => {
-      playTrack(song2);
-      showStage('stage-flowchart');
-      goFlowStep(0);
-    });
-
-    function goFlowStep(stepIndex) {
-      document.querySelectorAll('.flow-step').forEach(el => el.classList.remove('active-step'));
-      const next = document.querySelector(`.flow-step[data-step="${stepIndex}"]`);
-      if (next) next.classList.add('active-step');
-    }
-
-    /* Stage 3 Collage -> Stage 4 Notes/Countdown/Ending */
-    function openNotesStage() {
-      showStage('stage-finale');
+    /* Stage 2 -> Stage 3 (Pinboard + Countdown) */
+    document.getElementById('go-to-board').addEventListener('click', () => {
+      showStage('stage-board');
       launchConfetti();
-    }
-    document.getElementById('collage-trigger').addEventListener('click', openNotesStage);
+    });
 
-    /* Expandable Notes Modal */
-    const modal = document.getElementById('note-modal');
+    /* Lightbox for 6 Pinned Photos */
+    const modal = document.getElementById('photo-modal');
+    const modalPhoto = document.getElementById('modal-photo');
     const modalTitle = document.getElementById('modal-title');
     const modalText = document.getElementById('modal-text');
 
-    document.querySelectorAll('.note-card').forEach(card => {
+    document.querySelectorAll('.pinned-photo').forEach(card => {
       card.addEventListener('click', () => {
+        modalPhoto.src = card.dataset.src;
         modalTitle.textContent = card.dataset.title;
-        modalText.textContent = card.dataset.body;
+        modalText.textContent = card.dataset.desc;
         modal.classList.add('open');
       });
     });
@@ -1050,7 +818,7 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       const colors = ['#6D2932', '#A68A7B', '#E6C29F', '#8C3843', '#D9C5B2'];
-      const pieces = Array.from({ length: 75 }, () => ({
+      const pieces = Array.from({ length: 70 }, () => ({
         x: Math.random() * canvas.width,
         y: -20 - Math.random() * 140,
         size: 5 + Math.random() * 6,
